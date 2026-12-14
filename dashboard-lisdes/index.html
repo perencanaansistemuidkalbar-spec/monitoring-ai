@@ -159,6 +159,18 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:600px){.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar label{flex-direction:column;align-items:flex-start;gap:0;padding:4px 8px 0}.bar select{max-width:100%;width:100%;padding:2px 0 6px;min-height:0}.proto{grid-column:1/-1;justify-self:start}.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}.side nav{flex-direction:row;flex-wrap:wrap}.side nav a{min-height:40px;padding:8px 10px;font-size:13.5px;border-left:0;border-bottom:3px solid transparent}.side nav a[aria-current=page]{border-bottom-color:var(--yel)}.sidefoot{margin-top:0;grid-template-columns:minmax(0,1fr) auto;align-items:center}.sidefoot .who{grid-column:1/-1}.proto{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+.dmy{font-size:11px;font-weight:700;color:var(--y);background:var(--ybg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.bar label.chk{padding:0 10px;min-height:40px;font-size:13.5px;color:var(--ink);cursor:pointer}.bar label.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.scurve svg{width:100%;height:auto;display:block;overflow:visible}.scurve text{font-size:11px;fill:var(--mute)}
+.pb{height:10px;background:var(--track);border-radius:6px;position:relative;min-width:90px}.pb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue)}.pb b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:1px}
+.dev-r{color:var(--r);font-weight:600}.dev-g{color:var(--g);font-weight:600}.dev-y{color:var(--y);font-weight:600}
+.trio{display:grid;gap:2px}.trio .tr{height:9px}
+.kt{display:grid;gap:6px}.kt .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.kt .tb{height:10px;background:var(--track);border-radius:6px;position:relative;overflow:visible}.kt .tb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.kt .tb b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.rep h3{font-size:15px;margin:18px 0 6px}.rep table{font-size:13px}.rep p{margin:4px 0;font-size:14px}.rep ul{margin:4px 0;padding-left:20px;font-size:14px}
+.rephead{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:6px}.rephead img{width:64px;height:auto}.rephead h2{font-size:18px}
+.legs{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:6px}.legs i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+@media print{.side,.bar,footer,#toast,.noprint{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}.view{display:none!important}#v-laporan{display:block!important}.card{break-inside:avoid;border-color:#bbb}.kpis{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -184,7 +196,10 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     <a href="#ringkasan" data-v="ringkasan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Ringkasan</span></a>
     <a href="#peta" data-v="peta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Peta &amp; Kesiapan</span></a>
     <a href="#jadwal" data-v="jadwal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Jadwal &amp; Kapasitas</span></a>
+    <a href="#progres" data-v="progres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg><span>Progres Fisik</span></a>
+    <a href="#anggaran" data-v="anggaran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Anggaran</span></a>
     <a href="#isu" data-v="isu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Register Isu FPLI</span></a>
+    <a href="#laporan" data-v="laporan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>KPI &amp; Laporan</span></a>
   </nav>
   <div class="sidefoot">
     <div class="asof">Data per <b id="asof">—</b><br>Sumber: Lisdes_Priority_2027_Prototype<br><span id="sync">Tersambung langsung ke sheet</span></div>
@@ -199,9 +214,10 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
   <label>Unit pelaksana <select id="f-unit"></select></label>
   <label>Metode <select id="f-metode"></select></label>
   <label>Kelas kendala <select id="f-kelas"></select></label>
+  <label class="chk" title="Tampilkan lokasi dari tab DUMMY_* (data contoh untuk prototipe)"><input type="checkbox" id="f-dummy" checked> Data contoh</label>
   <button class="btn" id="reset" type="button">Reset filter</button>
   <button class="btn" id="csv" type="button">Unduh tabel (CSV)</button>
-  <span class="proto">Desain awal · data prototipe <span id="ntot">10</span> lokasi sampel</span>
+  <span class="proto" id="ntot">Prototipe</span>
 </div>
 <main>
 
@@ -228,7 +244,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
       <div class="maplegend"><span><i class="dot" style="background:var(--g)"></i>G0–G1 · GO</span><span><i class="dot" style="background:#f2b705"></i>G2–G5 · GO bersyarat</span><span><i class="dot" style="background:var(--r)"></i>G6 · HOLD</span><span><i class="dot" style="background:#fff"></i>Belum dinilai</span><span>● Grid 20 kV · ◆ PLTS komunal</span></div>
       <div class="layers"><b style="font-size:13px">Lapisan peta</b>
         <label><input type="checkbox" id="ly-lok" checked> Lokasi usulan</label>
-        <label><input type="checkbox" id="ly-lab" checked> Nama lokasi</label>
+        <label><input type="checkbox" id="ly-lab" checked> Nama lokasi (bila ≤ 20 titik)</label>
         <label title="Perlu data GIS kawasan resmi"><input type="checkbox" disabled> Kawasan hutan (HP/HL/CA) · data GIS belum ada</label>
         <label title="Perlu data GIS jaringan"><input type="checkbox" disabled> Jaringan 20 kV eksisting · data GIS belum ada</label>
       </div>
@@ -256,9 +272,32 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
   </div>
 </section>
 
+<section class="view" id="v-progres" hidden>
+  <div class="grid kpis" id="kpis-p"></div>
+  <div class="grid c21">
+    <div class="card"><h2>Kurva-S progres fisik</h2><p class="sub">Rencana vs realisasi kumulatif mingguan, tertimbang nilai kontrak · lokasi konstruksi berjalan (filter tahun tidak berlaku di halaman ini)</p>
+      <div class="scurve" id="scurve"></div>
+      <div class="legs"><span><i style="background:var(--mute)"></i>Rencana</span><span><i style="background:var(--blue);height:4px"></i>Realisasi</span><span><i style="background:var(--r);width:2px;height:12px"></i>Hari ini</span></div>
+      <div class="note" id="p-note"></div></div>
+    <div class="card"><h2>Realisasi per kabupaten</h2><p class="sub">Minggu terakhir · garis = rencana</p><div id="p-kab"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Progres per lokasi</h2><p class="sub">Garis hitam = rencana minggu ini · deviasi = realisasi − rencana · klik baris untuk detail</p>
+    <div class="scroll"><table class="stack" id="t-progres"></table></div></div>
+</section>
+
+<section class="view" id="v-anggaran" hidden>
+  <div class="grid kpis" id="kpis-a"></div>
+  <div class="grid c21">
+    <div class="card"><h2>Pagu, RAB dan realisasi per kabupaten</h2><p class="sub">Miliar rupiah · biru tua = pagu, biru = RAB, hijau = realisasi bayar</p><div id="a-kab"></div></div>
+    <div class="card"><h2>Biaya satuan</h2><p class="sub">RAB per calon pelanggan dan per kms JTM · membantu cek kewajaran usulan</p><div id="a-unit"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Rincian anggaran per lokasi</h2><p class="sub">Selisih = RAB terhadap pagu · klik baris untuk detail</p>
+    <div class="scroll"><table class="stack" id="t-anggaran"></table></div></div>
+</section>
+
 <section class="view" id="v-isu" hidden>
   <div class="grid kpis" id="kpis-i"></div>
-  <div class="grid c31">
+  <div class="grid">
     <div class="card"><h2>Register isu lintas instansi</h2><p class="sub">Diturunkan dari kolom Kendala utama &amp; Status kendala · mitra instansi = usulan awal, perlu konfirmasi · klik baris untuk detail</p>
       <div class="scroll"><table class="stack" id="t-isu"></table></div>
       <div class="grid c2" style="margin-top:16px">
@@ -269,7 +308,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
           <div><span class="pill pr">■ STOP</span> persetujuan ditolak / larangan hukum</div>
           <div><span class="pill pg">✓ GO bersyarat</span> persyaratan penuh, risiko terkendali</div></div></div>
       </div></div>
-    <div class="grid" style="align-content:start">
+    <div class="grid c2" style="align-content:start">
       <div class="card"><h2>Ritme forum FPLI</h2><p class="sub">Rapat teknis 2 mingguan · pleno bulanan (rencana)</p><div class="months2" id="forum"></div></div>
       <div class="card"><h2>Jalur eskalasi</h2><p class="sub">Isu melewati SLA dinaikkan bertahap</p>
         <ol class="steps">
@@ -281,8 +320,14 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     </div>
   </div>
 </section>
+
+<section class="view" id="v-laporan" hidden>
+  <div class="noprint" style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap"><p class="sub" style="margin:0">KPI pilot PRG / FPLI dan laporan bulanan otomatis mengikuti filter di atas. Gunakan tombol cetak untuk menyimpan PDF.</p><button class="btn" id="print" type="button">Cetak / simpan PDF</button></div>
+  <div class="grid kpis" id="kpis-l" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))"></div>
+  <div class="card rep" id="rep"></div>
+</section>
 </main>
-<footer><span>Desain awal v0.1 · angka dari spreadsheet prototipe; "belum diisi" = kolom sumber masih kosong. Skor PRI dan notulen FPLI tidak menggantikan persetujuan resmi regulator.</span><span id="pg">Halaman 1 / 4</span></footer>
+<footer><span>Desain awal v0.1 · angka dari spreadsheet prototipe; "belum diisi" = kolom sumber masih kosong. Skor PRI dan notulen FPLI tidak menggantikan persetujuan resmi regulator.</span><span id="pg">Halaman 1 / 7</span></footer>
 </div></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h3 id="dt"></h3><p id="dsub"></p></div><button type="button" id="dclose" aria-label="Tutup">×</button></div><div class="db" id="dbody"></div></dialog>
 <div id="toast" role="status"></div>
@@ -307,7 +352,11 @@ const MITRA={'Cagar Alam':['BKSDA Kalbar','Kawasan konservasi','Trase melintasi 
 const KATG={'Kawasan konservasi':'Kawasan hutan & konservasi','Kawasan hutan':'Kawasan hutan & konservasi','Infrastruktur':'Infrastruktur (jalan/sungai)','Akses & logistik':'Akses & logistik'};
 
 
-function derive(D){return D.rows.map(r=>{
+const TODAY=new Date(2026,11,14);
+function derive(D){const DM=D.dummy||{};const by=(a,k)=>{const m={};(a||[]).forEach(o=>m[o[k]]=o);return m};
+  const GT=by(DM.gate,'no'),IS=by(DM.isu,'no'),RB=by(DM.rab,'no');
+  const all=D.rows.map(r=>({...r,dummy:false})).concat((DM.lokasi||[]).map(r=>({...r,dummy:true})));
+  return all.map(r=>{
   const x={...r};
   x.unitN=tc(r.unit);
   x.kelas=r.gSim||'Belum dinilai';
@@ -317,7 +366,9 @@ function derive(D){return D.rows.map(r=>{
   x.pri=typeof r.skor==='number'?r.skor:null;
   x.band=x.pri==null?'n':x.pri>=80?'g':x.pri>=60?'y':'r';
   x.gate=r.survei==='On Desk'?0:null;
-  x.siap=r.statusCutoff==='Dalam cut-off'?'siap':r.statusCutoff==='HOLD'?'hold':'belum';
+  const g=GT[r.no];if(g){x.gate=g.gate;x.hard=g.hardStop==='Ya';x.gtgl=g.tglGate;x.gcat=g.catatan;x.priC=[g.priIzin,g.priAkses,g.priSistem,g.priTiang,g.priPanjang];}
+  const f=RB[r.no];x.fin=f?{pagu:f.pagu,rab:f.rab,kontrak:f.kontrak,real:f.realisasi}:{pagu:r.pagu2026??null,rab:typeof r.rab==='number'?r.rab:null,kontrak:null,real:null};
+  x.siap=r.statusCutoff==='Dalam cut-off'?'siap':r.statusCutoff==='HOLD'?'hold':r.statusCutoff==='Lewat cut-off'?'late':'belum';
   
   const s={};
   if(r.siapTagih){s.kind='aktual';s.djk=pd(r.djk);s.mos=pd(r.mos);s.start=pd(r.mulai);s.end=pd(r.selesai);s.ready=pd(r.siapTagih);s.leadEnd=add(s.djk,(r.validasi||0)+Math.max(r.durIzin||0,r.durAkses||0));}
@@ -329,21 +380,41 @@ function derive(D){return D.rows.map(r=>{
   x.issue=r.kendala&&r.kendala!=='Tidak ada tercatat';
   if(x.issue){const m=MITRA[r.kendala]||['belum ditetapkan','Lainnya',r.kendala];
     x.isu={mitra:m[0]==='Pemkab (PUPR)'?`Pemkab ${r.kab} (PUPR)`:m[0]==='Pemkab'?`Pemkab ${r.kab}`:m[0],kat:m[1],hamb:m[2]+(r.izinLing?` (${r.izinLing})`:''),
-      prio:x.lvl===6||x.siap==='hold'?'Kritis':s.status==='late'?'Tinggi':'Sedang',status:r.statusKendala||null,pic:r.pic||null,forum:FOREST.includes(r.kendala)||['Jalan Nasional','Lintas Sungai'].includes(r.kendala)};}
+      prio:x.lvl===6||x.siap==='hold'?'Kritis':s.status==='late'?'Tinggi':'Sedang',status:r.statusKendala||null,pic:r.pic||null,forum:FOREST.includes(r.kendala)||['Jalan Nasional','Lintas Sungai'].includes(r.kendala)};
+    const q=IS[r.no];if(q)Object.assign(x.isu,{id:q.id,reg:true,hamb:q.hambatan,kat:q.kategori,mitra:q.mitra,pic:q.pic,prio:q.prioritas,status:q.status,buka:pd(q.tglBuka),due:pd(q.dueDate),done:pd(q.tglSelesai),kep:q.keputusan});}
   return x;});}
-function numberIssues(){let n=0;R.filter(r=>r.issue).sort((a,b)=>({Kritis:0,Tinggi:1,Sedang:2}[a.isu.prio]-{Kritis:0,Tinggi:1,Sedang:2}[b.isu.prio])||a.no-b.no).forEach(r=>r.isu.id='ISU-'+String(++n).padStart(2,'0'));}
+const isOpen=i=>i.reg?i.status!=='Selesai':true;
+const overdue=i=>i.reg&&isOpen(i)&&i.due&&i.due<TODAY;
+function kpiCalc(X){
+  const P=X.filter(r=>r.tahun!==2026&&r.gate!=null);const g2=P.filter(r=>r.gate>=2).length;
+  const I=X.filter(r=>r.issue&&r.isu.reg);const done=I.filter(r=>r.isu.status==='Selesai');const ontime=done.filter(r=>r.isu.done&&r.isu.due&&r.isu.done<=r.isu.due).length;
+  const late=I.filter(r=>overdue(r.isu)).length;const base=done.length+late;
+  const K=(D.dummy&&D.dummy.kpi)||[];const kk=n=>K.find(o=>String(o.indikator).startsWith(n));
+  const red=o=>o&&o.baseline&&o.realisasi!=null?Math.round((o.baseline-o.realisasi)/o.baseline*100):null;
+  const lt=kk('Lead time'),co=kk('Carry-over');
+  return [
+    {t:'Lokasi 2027 lulus Gate 2 sebelum lelang',v:P.length?Math.round(g2/P.length*100):null,tgt:100,u:'%',s:`${g2} dari ${P.length} lokasi berstatus gate`},
+    {t:'Isu FPLI selesai tepat waktu',v:base?Math.round(ontime/base*100):null,tgt:80,u:'%',s:base?`${ontime} tepat waktu · ${done.length-ontime} terlambat selesai · ${late} lewat due`:'register isu belum ada'},
+    {t:'Penurunan lead time PPKH',v:red(lt),tgt:40,u:'%',s:lt?`${lt.baseline} → ${lt.realisasi} ${lt.satuan} (baseline → saat ini)`:'baseline belum ada'},
+    {t:'Penurunan carry-over akibat izin',v:red(co),tgt:50,u:'%',s:co?`${co.baseline} → ${co.realisasi} ${co.satuan}`:'baseline belum ada'}];
+}
+const kband=(v,t)=>v==null?'n':v>=t?'g':v>=t*0.7?'y':'r';
+function numberIssues(){let n=0;R.filter(r=>r.issue&&!r.isu.reg).sort((a,b)=>({Kritis:0,Tinggi:1,Sedang:2}[a.isu.prio]-{Kritis:0,Tinggi:1,Sedang:2}[b.isu.prio])||a.no-b.no).forEach(r=>r.isu.id='ISU-'+String(++n).padStart(2,'0'));}
 
 
 const F=[['tahun','tahun','Tahun usulan'],['kab','kab','Kabupaten'],['unit','unitN','Unit pelaksana'],['metode','metode','Metode'],['kelas','kelas','Kelas kendala']];
 let st={};try{st=JSON.parse(localStorage.getItem('lisdes-f')||'{}')}catch(e){}
-function fillFilters(){for(const[id,k]of F){const el=$('#f-'+id);const curv=el.value||st[id]||'';const vals=[...new Set(R.map(r=>r[k]).filter(v=>v!=null))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}));
+function fillFilters(){for(const[id,k]of F){const el=$('#f-'+id);const curv=el.value||st[id]||'';const vals=[...new Set(R.filter(r=>!r.dummy||$('#f-dummy').checked).map(r=>r[k]).filter(v=>v!=null))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}));
   el.innerHTML='<option value="">Semua</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join('');
   el.value=vals.map(String).includes(String(curv))?String(curv):'';}
   if(!st.tahun&&!fillFilters.done&&R.some(r=>r.tahun===2027)){$('#f-tahun').value='2027';}fillFilters.done=1;}
 for(const[id]of F){const el=$('#f-'+id);el.addEventListener('change',()=>{st[id]=el.value;save();FIT=false;render()});}
 function save(){try{localStorage.setItem('lisdes-f',JSON.stringify(st))}catch(e){}}
 $('#reset').addEventListener('click',()=>{for(const[id]of F){$('#f-'+id).value='';st[id]=''}save();render()});
-const rows=()=>R.filter(r=>F.every(([id,k])=>{const v=$('#f-'+id).value;return !v||String(r[k])===v}));
+const dmOn=()=>$('#f-dummy').checked;
+const rows=(skip)=>R.filter(r=>(!r.dummy||dmOn())&&F.every(([id,k])=>{if(id===skip)return true;const v=$('#f-'+id).value;return !v||String(r[k])===v}));
+try{if(localStorage.getItem('lisdes-dm')==='0')$('#f-dummy').checked=false}catch(_){}
+$('#f-dummy').addEventListener('change',()=>{try{localStorage.setItem('lisdes-dm',dmOn()?'1':'0')}catch(_){}FIT=false;fillFilters();render()});
 
 // ---- helpers
 const pill=(c,t)=>`<span class="pill p${c}">${t}</span>`;
@@ -354,9 +425,10 @@ const statPill={in:pill('g','✓ Dalam cut-off'),late:pill('r','■ Lewat cut-of
 const hbars=(items,max,opt={})=>items.map(([l,v,c,key])=>`<div class="hb" ${key?`data-k="${esc(key)}"`:''}><span>${esc(l)}</span><div class="tr"><div class="f" style="width:${max?Math.max(v/max*100,v?2:0):0}%;${c?`background:${c}`:''}"></div></div><span class="n">${opt.fmt?opt.fmt(v):nf(v)}</span></div>`).join('');
 const cnt=(arr,f)=>{const m=new Map();arr.forEach(r=>{const k=f(r);m.set(k,(m.get(k)||0)+1)});return m};
 const kpi=(t,v,u,s)=>`<div class="card kpi"><div class="t">${t}</div><div class="v">${v}${u?`<small>${u}</small>`:''}</div><div class="s">${s}</div></div>`;
+const dmy=r=>r.dummy?'<span class="dmy">contoh</span>':'';
 const val=v=>v==null||v===''||v===BLN?BL:esc(typeof v==='number'?nf(v,2).replace(/,00$/,''):v);
 
-
+// ---- RINGKASAN
 function ringkasan(X){
   const N=X.length,kabs=new Set(X.map(r=>r.kab)),units=new Set(X.map(r=>r.unitN));
   const sum=k=>X.reduce((a,r)=>a+(+r[k]||0),0);
@@ -368,14 +440,13 @@ function ringkasan(X){
     kpi('Calon pelanggan (capel)',nf(sum('capel')),'RT',big?`Terbesar: ${esc(big.desa)}/${esc(big.dusun)} ${nf(big.capel)}`:'—'),
     kpi('Jaringan TM (JTM)',nf(sum('jtm'),1),'kms',`JTR ${nf(sum('jtr'),1)} kms`),
     kpi('Gardu distribusi',nf(sum('gd')),'kVA',`${nf(sum('tiang'))} tiang${plts?` · PLTS komunal ${nf(plts,1)} kWp`:''}`),
-    kpi('Pagu historis 2026',nf(sum('pagu2026')/1e9,1),'M Rp',X.some(r=>r.rab!=null)?'RAB 2027 sebagian terisi':'RAB 2027 belum dihitung'),
+    kpi('Pagu / RAB',nf(X.reduce((t,r)=>t+(+r.fin.pagu||0),0)/1e9,1),'M Rp',`RAB ${nf(X.reduce((t,r)=>t+(+r.fin.rab||0),0)/1e9,1)} M · ${X.filter(r=>r.fin.rab).length} lokasi ber-RAB`),
     kpi('Lokasi di kawasan hutan',nf(forest.length),`dari ${N}`,['Hutan Produksi','Hutan Lindung','Cagar Alam'].map(k=>[k,forest.filter(r=>r.kawasan===k).length]).filter(a=>a[1]).map(([k,v])=>`${({'Hutan Produksi':'HP','Hutan Lindung':'HL','Cagar Alam':'Cagar Alam'})[k]} ${v}`).join(' · ')||'—')].join('');
-  const c={siap:0,hold:0,belum:0};X.forEach(r=>c[r.siap]++);
-  const S=[['siap','var(--g)','✓ Siap dijadwalkan'],['hold','var(--r)','■ HOLD'],['belum','#9aa5b1','○ Data belum lengkap']];
+  const c={siap:0,late:0,hold:0,belum:0};X.forEach(r=>c[r.siap]++);
+  const S=[['siap','var(--g)','✓ Siap dijadwalkan'],['late','#e0a106','▲ Lewat cut-off'],['hold','var(--r)','■ HOLD'],['belum','#9aa5b1','○ Data belum lengkap']];
   $('#st-bar').innerHTML=S.filter(s=>c[s[0]]).map(s=>`<div style="flex:${c[s[0]]};background:${s[1]}">${c[s[0]]}</div>`).join('')||'<div style="flex:1;background:var(--track);color:var(--mute)">tidak ada lokasi</div>';
   $('#st-leg').innerHTML=S.map(s=>`<i class="dot" style="background:${s[1]}"></i><span>${s[2]}</span><b>${c[s[0]]}</b>`).join('');
-  const g2=X.filter(r=>r.gate!=null&&r.gate>=2).length;
-  $('#tgt').innerHTML=[['Lokasi lulus Gate 2 sebelum lelang','Target 100%',pill(N&&g2===N?'g':'n',`${g2} / ${N}`)],['Penurunan lead time PPKH','Target ≥ 40%',pill('n','baseline belum ada')],['Penurunan carry-over akibat izin','Target ≥ 50%',pill('n','baseline belum ada')],['Isu FPLI selesai tepat waktu','Target ≥ 80%',pill('n','forum belum berjalan')]]
+  $('#tgt').innerHTML=kpiCalc(X).map(k=>[k.t,`Target ${k.tgt===100?'100%':'≥ '+k.tgt+'%'}`,pill(kband(k.v,k.tgt),k.v==null?'belum ada data':`${sym[kband(k.v,k.tgt)]} ${k.v}%`)])
     .map(([a,b,p])=>`<div class="tgt"><div>${a}<small>${b}</small></div>${p}</div>`).join('');
   const K=[['G0','Tanpa kendala'],['G1','Perhatian ringan'],['G2','Kendala menengah'],['G3','Kendala signifikan'],['G4','Kendala berat'],['G5','Sangat berat'],['G6','HOLD'],['Belum dinilai','']];
   const kc=cnt(X,r=>r.kelas);const kmax=Math.max(1,...kc.values());
@@ -418,7 +489,7 @@ function peta(X){
       const box=document.createElement('div');box.className='pop';
       box.innerHTML=`<b>${r.no}. ${esc(r.desa)} / ${esc(r.dusun)}</b><small>${esc(r.kab)} · ${esc(r.metode)} · ${nf(r.capel)} capel</small>${priPill(r)}${kelasPill(r)}${statPill[r.s.status]}<div style="margin-top:6px">Kendala: ${esc(r.kendala||'belum diisi')}</div>${r.issue?`<div>Isu: ${esc(r.isu.id)} · ${esc(r.isu.prio)}</div>`:''}<button type="button" data-no="${r.no}">Lihat detail</button>`;
       m.bindPopup(box,{maxWidth:280});
-      if($('#ly-lab').checked)m.bindTooltip(`${r.no}. ${esc(r.desa)}`,{permanent:true,direction:'right',offset:[sz/2,0],className:'mklab'});
+      if($('#ly-lab').checked&&X.length<=20)m.bindTooltip(`${r.no}. ${esc(r.desa)}`,{permanent:true,direction:'right',offset:[sz/2,0],className:'mklab'});
       m.addTo(MK);pts.push([r.la,r.lo]);});
     if(pts.length&&!FIT){FIT=true;setTimeout(()=>{MAP.invalidateSize();MAP.fitBounds(pts,{padding:[40,40],maxZoom:9})},120)}
     else setTimeout(()=>MAP.invalidateSize(),60);}
@@ -428,9 +499,9 @@ function peta(X){
   $('#bands').innerHTML=[['g','● Hijau ≥ 80'],['y','▲ Kuning 60–79'],['r','■ Merah < 60'],['n','○ Belum dihitung']].map(([k,l])=>`<div class="card band" style="border-top-color:var(--${k==='n'?'n':k})"><div class="t" style="font-size:12.5px;color:var(--mute)">${l}</div><div class="v">${bc.get(k)||0}</div></div>`).join('');
   const GT=[['Gate 0','Penapisan spasial'],['Gate 1','Opsi jalur / pasokan'],['Gate 2','Berkas izin lengkap'],['Gate 3','Persetujuan terbit'],['Gate 4','Rilis konstruksi']];
   const gc=cnt(X,r=>r.gate);const gm=Math.max(1,X.length);
-  $('#gate-sub').textContent=`Turunan kolom Survei (On Desk = Gate 0) sampai kolom Status gate ditambahkan${X.some(r=>r.gate==null)?` · ${X.filter(r=>r.gate==null).length} lokasi belum bisa ditentukan`:''}`;
+  $('#gate-sub').textContent=`${X.some(r=>r.dummy)?'Lokasi contoh memakai tab DUMMY_GATE; lokasi asli: turunan kolom Survei (On Desk = Gate 0)':'Turunan kolom Survei (On Desk = Gate 0) sampai kolom Status gate ditambahkan'}${X.some(r=>r.hard)?` · ${X.filter(r=>r.hard).length} lokasi hard-stop`:''}${X.some(r=>r.gate==null)?` · ${X.filter(r=>r.gate==null).length} belum bisa ditentukan`:''}`;
   $('#gates').innerHTML=GT.map(([g,s],i)=>`<div class="gate"><div><b>${g}</b><small>${s}</small></div><div class="tr"><div class="f" style="width:${(gc.get(i)||0)/gm*100}%"></div></div><b>${gc.get(i)||0}</b></div>`).join('');
-  $('#t-kesiapan').innerHTML=`<thead><tr><th>#</th><th>Lokasi</th><th>Capel</th><th>Kawasan / izin</th><th>PRI</th><th>Kelas</th></tr></thead><tbody>${X.map(r=>`<tr data-no="${r.no}"><td>${r.no}</td><td><b>${esc(r.desa)} / ${esc(r.dusun)}</b><small>${/PLTS/i.test(r.metode)?'◆':'●'} ${esc(r.metode)} · ${esc(r.kab)}</small></td><td>${nf(r.capel)}</td><td>${r.kawasan===BLN?BL:esc(r.kawasan==='Tidak ada kendala perizinan'?'Tidak ada kendala':r.kawasan)}</td><td>${priPill(r)}</td><td>${kelasPill(r)}</td></tr>`).join('')}</tbody>`;
+  $('#t-kesiapan').innerHTML=`<thead><tr><th>#</th><th>Lokasi</th><th>Capel</th><th>Kawasan / izin</th><th>PRI</th><th>Kelas</th></tr></thead><tbody>${X.map(r=>`<tr data-no="${r.no}"><td>${r.no}</td><td><b>${esc(r.desa)} / ${esc(r.dusun)}</b>${dmy(r)}<small>${/PLTS/i.test(r.metode)?'◆':'●'} ${esc(r.metode)} · ${esc(r.kab)}</small></td><td>${nf(r.capel)}</td><td>${r.kawasan===BLN?BL:esc(r.kawasan==='Tidak ada kendala perizinan'?'Tidak ada kendala':r.kawasan)}</td><td>${priPill(r)}</td><td>${kelasPill(r)}</td></tr>`).join('')}</tbody>`;
 }
 
 // ---- JADWAL
@@ -445,7 +516,7 @@ function jadwal(X){
     kpi('Estimasi siap tagih tercepat',first?`${first.s.ready.getDate()} ${MON[first.s.ready.getMonth()]}`:'—',first?first.s.ready.getFullYear():'',first?`${esc(first.desa)}/${esc(first.dusun)} · ${first.s.kind==='aktual'?'tervalidasi':'skenario'}`:'belum ada jadwal'),
     kpi('Lokasi berisiko lewat cut-off',nf(late.length),'lokasi','Skenario DJK Jan 2027 · karena lead time izin'),
     kpi('Rata-rata durasi fisik',nf(avg),'hari',fis.length?`Rentang ${Math.min(...fis)}–${Math.max(...fis)} hari per lokasi`:'—'),
-    kpi('Buffer cut-off (tervalidasi)',val.length&&val[0].buffer!=null?nf(val[0].buffer):'—','hari',val.length?val.map(r=>esc(r.desa+'/'+r.dusun)).join(', '):'belum ada lokasi tervalidasi')].join('');
+    kpi('Buffer cut-off (tervalidasi)',val.length&&val[0].buffer!=null?nf(val[0].buffer):'—','hari',val.length?val.slice(0,3).map(r=>esc(r.desa+'/'+r.dusun)).join(', ')+(val.length>3?` +${val.length-3} lainnya`:''):'belum ada lokasi tervalidasi')].join('');
   const mh=Array.from({length:15},(_,i)=>{const d=new Date(2027,i,1);return `<span>${MON[d.getMonth()]}${d.getMonth()===0?" '"+String(d.getFullYear()).slice(2):''}</span>`}).join('');
   const cut=`<div class="cut" style="left:${pc(add(CUT,1))}%"></div>`;
   const seg=(c,a,b)=>a&&b&&b>a?`<div class="seg ${c}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%"></div>`:'';
@@ -462,19 +533,109 @@ function jadwal(X){
   $('#lead').innerHTML=hbars(L,Math.max(...L.map(a=>a[1])));
 }
 
+// ---- PROGRES
+function prog(){const m={};((D.dummy&&D.dummy.progres)||[]).forEach(o=>{(m[o.no]=m[o.no]||[]).push(o)});Object.values(m).forEach(a=>a.sort((x,y)=>x.minggu<y.minggu?-1:1));return m}
+function progres(X){
+  const PM=prog(),P=X.filter(r=>PM[r.no]);
+  const w=r=>r.fin.kontrak||r.fin.rab||1;
+  const weeks=[...new Set(P.flatMap(r=>PM[r.no].map(o=>o.minggu)))].sort();
+  const agg=weeks.map(wk=>{let W=0,pl=0,re=0;P.forEach(r=>{const o=PM[r.no].find(o=>o.minggu===wk);if(o){W+=w(r);pl+=o.rencana*w(r);re+=o.realisasi*w(r)}});return[wk,W?pl/W:0,W?re/W:0]});
+  const last=r=>PM[r.no][PM[r.no].length-1];
+  const done=P.filter(r=>last(r).realisasi>=100),late=P.filter(r=>last(r).realisasi-last(r).rencana<=-10),L=agg[agg.length-1]||[null,0,0];
+  $('#kpis-p').innerHTML=[
+    kpi('Lokasi konstruksi',nf(P.length),'lokasi',P.length?`${done.length} selesai fisik · ${P.length-done.length} berjalan`:'tidak ada data progres'),
+    kpi('Realisasi kumulatif',nf(L[2],1),'%',`Rencana ${nf(L[1],1)}% · minggu ${L[0]?fds(pd(L[0])):'—'}`),
+    kpi('Deviasi',`${L[2]-L[1]>=0?'+':''}${nf(L[2]-L[1],1)}`,'%',L[2]-L[1]<-5?'■ di bawah rencana':'✓ sesuai rencana'),
+    kpi('Lokasi terlambat > 10%',nf(late.length),'lokasi',late.length?late.slice(0,3).map(r=>esc(r.desa)).join(', ')+(late.length>3?' …':''):'tidak ada'),
+    kpi('JTM terpasang (estimasi)',nf(P.reduce((a,r)=>a+(r.jtm||0)*last(r).realisasi/100,0),1),'kms',`dari ${nf(P.reduce((a,r)=>a+(r.jtm||0),0),1)} kms rencana`)].join('');
+  if(!agg.length){$('#scurve').innerHTML='<p class="empty">Belum ada data progres mingguan (tab DUMMY_PROGRES).</p>';$('#p-kab').innerHTML='';$('#t-progres').innerHTML='';$('#p-note').textContent='';return}
+  const Wd=640,H=240,pl=34,pb=24,x=i=>pl+i/(agg.length-1||1)*(Wd-pl-8),y=v=>8+(100-v)/100*(H-8-pb);
+  const path=k=>agg.map((a,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(a[k]).toFixed(1)}`).join('');
+  const grid=[0,25,50,75,100].map(v=>`<line x1="${pl}" x2="${Wd-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
+  const xl=agg.map((a,i)=>{const d=pd(a[0]);return d.getDate()<=7?`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${MON[d.getMonth()]}</text>`:''}).join('');
+  $('#scurve').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Kurva S rencana dan realisasi">${grid}${xl}<path d="${path(1)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="${x(agg.length-1)}" x2="${x(agg.length-1)}" y1="8" y2="${H-pb}" stroke="var(--r)" stroke-width="1.5"/>${agg.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a[2])}" r="2.5" fill="var(--blue)"><title>${fd(pd(a[0]))}: rencana ${nf(a[1],1)}%, realisasi ${nf(a[2],1)}%</title></circle>`).join('')}</svg>`;
+  $('#p-note').innerHTML=late.length?`<b>Perlu perhatian.</b> ${late.length} lokasi tertinggal lebih dari 10% dari rencana: ${late.map(r=>esc(`${r.desa} (${nf(last(r).realisasi-last(r).rencana,1)}%)`)).join(', ')}. Usulkan percepatan (tambah tim / material) di rapat koordinasi.`:'Seluruh lokasi berjalan sesuai rencana (deviasi > −10%).';
+  const kabs=[...new Set(P.map(r=>r.kab))].map(k=>{const a=P.filter(r=>r.kab===k);const W=a.reduce((s,r)=>s+w(r),0);return[k,a.reduce((s,r)=>s+last(r).realisasi*w(r),0)/W,a.reduce((s,r)=>s+last(r).rencana*w(r),0)/W,a.length]}).sort((a,b)=>a[1]-a[2]-(b[1]-b[2]));
+  $('#p-kab').innerHTML=kabs.map(([k,re,pl,n])=>`<div class="hb" data-k="kab:${esc(k)}"><span>${esc(k)} <small style="color:var(--mute)">(${n})</small></span><div class="pb"><i style="width:${re}%;background:var(--${re-pl<=-10?'r':re-pl<=-5?'y':'blue'})"></i><b style="left:${pl}%"></b></div><span class="n">${nf(re,0)}%</span></div>`).join('');
+  $('#t-progres').innerHTML=`<thead><tr><th>#</th><th>Lokasi</th><th>Mulai – selesai</th><th>JTM / JTR</th><th>Progres</th><th>Rencana</th><th>Realisasi</th><th>Deviasi</th><th>Status</th></tr></thead><tbody>${P.slice().sort((a,b)=>(last(a).realisasi-last(a).rencana)-(last(b).realisasi-last(b).rencana)).map(r=>{const o=last(r),dv=o.realisasi-o.rencana;const c=dv<=-10?'r':dv<=-5?'y':'g';
+    return `<tr data-no="${r.no}"><td>${r.no}</td><td><b>${esc(r.desa)} / ${esc(r.dusun)}</b>${dmy(r)}<small>${esc(r.kab)} · ${esc(r.unitN)}</small></td><td>${fds(pd(r.mulai))} – ${fds(pd(r.selesai))}</td><td>${nf(r.jtm||0,1)} / ${nf(r.jtr||0,1)} kms</td><td><div class="pb"><i style="width:${o.realisasi}%;background:var(--${c==='g'?'blue':c})"></i><b style="left:${o.rencana}%"></b></div></td><td>${nf(o.rencana,1)}%</td><td><b>${nf(o.realisasi,1)}%</b></td><td class="dev-${c}">${dv>=0?'+':''}${nf(dv,1)}%</td><td>${o.realisasi>=100?pill('g','✓ Selesai fisik'):c==='r'?pill('r','■ Terlambat'):c==='y'?pill('y','▲ Waspada'):pill('g','✓ Sesuai')}</td></tr>`}).join('')}</tbody>`;
+}
+// ---- ANGGARAN
+const M=v=>v==null?'–':nf(v/1e9,2);
+function anggaran(X){
+  const sum=k=>X.reduce((a,r)=>a+(+r.fin[k]||0),0);
+  const pg=sum('pagu'),rb=sum('rab'),ko=sum('kontrak'),re=sum('real');
+  const withR=X.filter(r=>r.fin.rab);const capR=withR.reduce((a,r)=>a+(r.capel||0),0);
+  $('#kpis-a').innerHTML=[
+    kpi('Pagu',M(pg),'M Rp',`${X.filter(r=>r.fin.pagu).length} lokasi berpagu`),
+    kpi('RAB',M(rb),'M Rp',pg?`${rb>=pg?'+':''}${nf((rb-pg)/pg*100,1)}% terhadap pagu`:'pagu belum ada'),
+    kpi('Nilai kontrak',M(ko),'M Rp',`${X.filter(r=>r.fin.kontrak).length} lokasi terkontrak`),
+    kpi('Realisasi bayar',M(re),'M Rp',ko?`Serapan ${nf(re/ko*100,1)}% dari kontrak`:'belum ada kontrak'),
+    kpi('RAB per pelanggan',capR?nf(rb/capR/1e6,1):'–','jt Rp',`${nf(capR)} capel pada lokasi ber-RAB`)].join('');
+  const kabs=[...new Set(X.map(r=>r.kab))].map(k=>{const a=X.filter(r=>r.kab===k);const s=f=>a.reduce((t,r)=>t+(+r.fin[f]||0),0);return[k,s('pagu'),s('rab'),s('real'),a.length]}).sort((a,b)=>b[2]-a[2]);
+  const mx=Math.max(1,...kabs.flatMap(a=>[a[1],a[2]]));
+  $('#a-kab').innerHTML=kabs.map(([k,p,r,z,n])=>`<div class="hb" data-k="kab:${esc(k)}" title="Pagu ${M(p)} · RAB ${M(r)} · realisasi ${M(z)} M"><span>${esc(k)} <small style="color:var(--mute)">(${n})</small></span><div class="trio"><div class="tr"><div class="f" style="width:${p/mx*100}%;background:var(--navy2)"></div></div><div class="tr"><div class="f" style="width:${r/mx*100}%"></div></div><div class="tr"><div class="f" style="width:${z/mx*100}%;background:var(--g)"></div></div></div><span class="n">${M(r)}</span></div>`).join('')||'<p class="empty">Belum ada data anggaran.</p>';
+  const U=withR.map(r=>[r,r.fin.rab/(r.capel||1)/1e6,r.jtm?r.fin.rab/r.jtm/1e6:null]);
+  const med=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};
+  const mc=med(U.map(u=>u[1])),mj=med(U.map(u=>u[2]));
+  const out=U.filter(u=>mc&&u[1]>mc*1.6).sort((a,b)=>b[1]-a[1]);
+  $('#a-unit').innerHTML=U.length?`<div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>Median RAB / capel<b>${nf(mc,1)} jt</b></div><div>Median RAB / kms JTM<b>${mj?nf(mj,0)+' jt':'–'}</b></div></div>
+    <h2 style="font-size:14px;margin-top:10px">Perlu dicek (biaya/capel > 1,6× median)</h2>${out.length?hbars(out.slice(0,8).map(([r,c])=>[`${r.desa} (${r.kab})`,c,'var(--y)']),Math.max(...out.map(u=>u[1])),{fmt:v=>nf(v,1)+' jt'}):'<p class="sub">Tidak ada lokasi dengan biaya satuan menonjol.</p>'}`:'<p class="empty">Belum ada RAB.</p>';
+  $('#t-anggaran').innerHTML=`<thead><tr><th>#</th><th>Lokasi</th><th>Capel</th><th>Pagu (M)</th><th>RAB (M)</th><th>Selisih</th><th>Kontrak (M)</th><th>Realisasi (M)</th><th>RAB / capel</th></tr></thead><tbody>${X.slice().sort((a,b)=>(b.fin.rab||0)-(a.fin.rab||0)).map(r=>{const f=r.fin,dv=f.pagu&&f.rab?(f.rab-f.pagu)/f.pagu*100:null;
+    return `<tr data-no="${r.no}"><td>${r.no}</td><td><b>${esc(r.desa)} / ${esc(r.dusun)}</b>${dmy(r)}<small>${esc(r.kab)} · ${r.tahun}</small></td><td>${nf(r.capel)}</td><td>${f.pagu?M(f.pagu):BL}</td><td>${f.rab?M(f.rab):BL}</td><td class="${dv==null?'':dv>10?'dev-r':dv>0?'dev-y':'dev-g'}">${dv==null?'–':(dv>=0?'+':'')+nf(dv,1)+'%'}</td><td>${f.kontrak?M(f.kontrak):'–'}</td><td>${f.real?M(f.real):'–'}</td><td>${f.rab?nf(f.rab/(r.capel||1)/1e6,1)+' jt':'–'}</td></tr>`}).join('')}</tbody>`;
+}
+// ---- KPI & LAPORAN
+function laporan(X){
+  const K=kpiCalc(X);
+  $('#kpis-l').innerHTML=K.map(k=>{const b=kband(k.v,k.tgt);return `<div class="card kpi"><div class="t">${k.t}</div><div class="v" style="color:var(--${b==='n'?'ink':b})">${k.v==null?'—':k.v+'%'}<small>target ${k.tgt===100?'100%':'≥ '+k.tgt+'%'}</small></div>
+    <div class="kt" style="margin-top:8px"><div class="tb"><i style="width:${Math.min(100,Math.max(0,k.v||0))}%;background:var(--${b==='n'?'n':b})"></i><b style="left:${k.tgt}%"></b></div></div><div class="s" style="margin-top:6px">${k.s}</div></div>`}).join('');
+  const N=X.length,PM=prog();const P=rows('tahun').filter(r=>PM[r.no]);const last=r=>PM[r.no][PM[r.no].length-1];
+  const sumF=k=>X.reduce((a,r)=>a+(+r.fin[k]||0),0);
+  const gc=[0,1,2,3,4].map(g=>X.filter(r=>r.gate===g).length);
+  const hold=X.filter(r=>r.siap==='hold'||r.hard),lateS=X.filter(r=>r.s.status==='late');
+  const I=X.filter(r=>r.issue),O=I.filter(r=>isOpen(r.isu)),od=O.filter(r=>overdue(r.isu));
+  const lateP=P.filter(r=>last(r).realisasi-last(r).rencana<=-10);
+  const W=r=>r.fin.kontrak||r.fin.rab||1,pw=P.reduce((a,r)=>a+W(r),0);
+  const re=pw?P.reduce((a,r)=>a+last(r).realisasi*W(r),0)/pw:null,pl=pw?P.reduce((a,r)=>a+last(r).rencana*W(r),0)/pw:null;
+  const flt=F.map(([id,,l])=>$('#f-'+id).value?`${l}: ${$('#f-'+id).value}`:null).filter(Boolean).join(' · ')||'Semua data';
+  const t=(h,b)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b.length?b.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="empty">Tidak ada.</td></tr>`}</tbody></table></div>`;
+  const rek=[];
+  if(od.length)rek.push(`Eskalasi ${od.length} isu yang lewat due date ke rapat teknis FPLI berikutnya; isu kritis langsung ke pleno.`);
+  if(hold.length)rek.push(`Putuskan opsi untuk ${hold.length} lokasi HOLD/hard-stop (alternatif trase atau PLTS komunal) sebelum DJK terbit.`);
+  if(lateS.length)rek.push(`Majukan pengurusan izin untuk ${lateS.length} lokasi yang menurut skenario lewat cut-off 31 Des 2027.`);
+  if(lateP.length)rek.push(`Percepat ${lateP.length} lokasi konstruksi yang tertinggal > 10% (tambah tim atau pastikan material).`);
+  if(K[0].v!=null&&K[0].v<100)rek.push(`Lengkapi berkas izin agar seluruh lokasi 2027 lulus Gate 2 sebelum lelang (saat ini ${K[0].v}%).`);
+  const bln=`${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][TODAY.getMonth()]} ${TODAY.getFullYear()}`;
+  const logo=document.querySelector('.lg-img')?.src||'';
+  $('#rep').innerHTML=`<div class="rephead">${logo?`<img src="${logo}" alt="">`:''}<div><h2>Laporan Bulanan Program Listrik Desa</h2><p class="sub" style="margin:2px 0 0">PLN UID Kalimantan Barat · Periode ${bln} · ${esc(flt)}${X.some(r=>r.dummy)?' · <b>memuat data contoh (DUMMY)</b>':''}</p></div></div>
+  <h3>1. Ringkasan</h3><p>Terdapat <b>${nf(N)}</b> lokasi pada cakupan laporan ini dengan <b>${nf(X.reduce((a,r)=>a+(r.capel||0),0))}</b> calon pelanggan, rencana JTM <b>${nf(X.reduce((a,r)=>a+(r.jtm||0),0),1)} kms</b> dan JTR <b>${nf(X.reduce((a,r)=>a+(r.jtr||0),0),1)} kms</b>. RAB tercatat Rp <b>${M(sumF('rab'))} M</b> terhadap pagu Rp ${M(sumF('pagu'))} M; realisasi bayar Rp ${M(sumF('real'))} M.</p>
+  <p>${hold.length} lokasi berstatus HOLD/hard-stop, ${lateS.length} lokasi berisiko lewat cut-off, dan ${O.length} isu lintas instansi masih terbuka (${od.length} lewat due date).${re!=null?` Progres fisik konstruksi berjalan ${nf(re,1)}% terhadap rencana ${nf(pl,1)}%.`:''}</p>
+  <h3>2. KPI pilot PRG / FPLI</h3>${t(['Indikator','Target','Capaian','Keterangan'],K.map(k=>[k.t,k.tgt===100?'100%':'≥ '+k.tgt+'%',k.v==null?'—':`${pill(kband(k.v,k.tgt),k.v+'%')}`,k.s]))}
+  <h3>3. Kesiapan perizinan (Permitting Readiness Gate)</h3>${t(['Gate 0 · Penapisan','Gate 1 · Opsi jalur','Gate 2 · Berkas lengkap','Gate 3 · Persetujuan terbit','Gate 4 · Rilis konstruksi','Belum ditentukan'],[[...gc.map(v=>nf(v)),nf(X.filter(r=>r.gate==null).length)]])}
+  <h3>4. Progres fisik konstruksi</h3>${t(['Lokasi','Kabupaten','Rencana','Realisasi','Deviasi'],P.slice().sort((a,b)=>(last(a).realisasi-last(a).rencana)-(last(b).realisasi-last(b).rencana)).slice(0,10).map(r=>{const o=last(r),dv=o.realisasi-o.rencana;return[esc(r.desa)+dmy(r),esc(r.kab),nf(o.rencana,1)+'%',nf(o.realisasi,1)+'%',`<span class="dev-${dv<=-10?'r':dv<=-5?'y':'g'}">${dv>=0?'+':''}${nf(dv,1)}%</span>`]}))}
+  <h3>5. Isu kritis dan lewat due date</h3>${t(['ID','Lokasi','Hambatan','Mitra','PIC','Due','Status'],O.filter(r=>r.isu.prio==='Kritis'||overdue(r.isu)).map(r=>[r.isu.id,esc(r.desa)+dmy(r),esc(r.isu.hamb),esc(r.isu.mitra),esc(r.isu.pic||'belum ditetapkan'),r.isu.due?fds(r.isu.due):'–',esc(r.isu.status||'–')]))}
+  <h3>6. Anggaran per kabupaten</h3>${t(['Kabupaten','Lokasi','Pagu (M)','RAB (M)','Realisasi (M)'],[...new Set(X.map(r=>r.kab))].sort().map(k=>{const a=X.filter(r=>r.kab===k),s=f=>a.reduce((t,r)=>t+(+r.fin[f]||0),0);return[esc(k),a.length,M(s('pagu')),M(s('rab')),M(s('real'))]}))}
+  <h3>7. Rekomendasi tindak lanjut</h3>${rek.length?`<ul>${rek.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Tidak ada tindak lanjut mendesak.</p>'}
+  <p class="sub" style="margin-top:14px">Dibuat otomatis dari Dashboard Lisdes pada ${fd(new Date())}. Skor PRI dan catatan FPLI tidak menggantikan persetujuan resmi instansi.</p>`;
+}
+$('#print').addEventListener('click',()=>{view='laporan';render();setTimeout(()=>window.print(),150)});
 // ---- ISU
 function isu(X){
-  const I=X.filter(r=>r.issue).sort((a,b)=>a.isu.id.localeCompare(b.isu.id));
-  const kr=I.filter(r=>r.isu.prio==='Kritis');
+  const ord={Eskalasi:0,Terbuka:1,Proses:2,Selesai:3};
+  const I=X.filter(r=>r.issue).sort((a,b)=>(ord[a.isu.status]??1)-(ord[b.isu.status]??1)||({Kritis:0,Tinggi:1,Sedang:2}[a.isu.prio]-{Kritis:0,Tinggi:1,Sedang:2}[b.isu.prio])||a.isu.id.localeCompare(b.isu.id));
+  const O=I.filter(r=>isOpen(r.isu)),kr=O.filter(r=>r.isu.prio==='Kritis'),od=O.filter(r=>overdue(r.isu));
+  const k=kpiCalc(X)[1];
   $('#kpis-i').innerHTML=[
-    kpi('Isu terbuka',nf(I.length),'isu',`dari ${I.length} lokasi berkendala`),
-    kpi('Isu kritis / HOLD',nf(kr.length),'isu',kr.length?kr.map(r=>esc(r.kawasan+' · '+r.desa)).join(', '):'tidak ada'),
-    kpi('Butuh keputusan forum',nf(I.filter(r=>r.isu.forum).length),'isu','Kawasan hutan & lintas instansi'),
-    kpi('Isu tanpa PIC',nf(I.filter(r=>!r.isu.pic).length),'isu','Kolom PIC di sheet masih kosong'),
-    kpi('Selesai tepat waktu','—','target ≥ 80%','Forum FPLI belum berjalan')].join('');
+    kpi('Isu terbuka',nf(O.length),'isu',`${I.length-O.length} isu sudah selesai`),
+    kpi('Isu kritis / HOLD',nf(kr.length),'isu',kr.length?kr.slice(0,3).map(r=>esc(r.desa)).join(', ')+(kr.length>3?' …':''):'tidak ada'),
+    kpi('Lewat due date',nf(od.length),'isu',od.length?'perlu eskalasi ke rapat teknis / pleno':'semua masih dalam SLA'),
+    kpi('Isu tanpa PIC',nf(O.filter(r=>!r.isu.pic).length),'isu','PIC wajib ditetapkan di Hari 0'),
+    kpi('Selesai tepat waktu',k.v==null?'—':k.v+'%','target ≥ 80%',k.s)].join('');
   const pp={Kritis:pill('r','■ Kritis'),Tinggi:pill('y','▲ Tinggi'),Sedang:pill('n','● Sedang')};
-  $('#t-isu').innerHTML=`<thead><tr><th>ID</th><th>Lokasi</th><th>Hambatan</th><th>Kategori</th><th>Mitra instansi</th><th>PIC internal</th><th>Due date</th><th>Prioritas</th><th>Status</th></tr></thead><tbody>${I.map(r=>`<tr data-no="${r.no}"><td><b>${r.isu.id}</b></td><td>${esc(r.desa)} / ${esc(r.dusun)}</td><td>${esc(r.isu.hamb)}</td><td>${esc(r.isu.kat)}</td><td>${esc(r.isu.mitra)} <small>usulan</small></td><td>${r.isu.pic?esc(r.isu.pic):'<span class="empty">belum ditetapkan</span>'}</td><td><span class="empty">belum diisi</span></td><td>${pp[r.isu.prio]}</td><td>${r.isu.status?pill('n',esc(r.isu.status.replace(' / belum pasti',''))):BL}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Tidak ada isu pada filter ini.</td></tr>'}</tbody>`;
-  const kc=[...cnt(I,r=>KATG[r.isu.kat]||r.isu.kat)].sort((a,b)=>b[1]-a[1]);
+  const sp={Selesai:pill('g','✓ Selesai'),Proses:pill('y','▲ Proses'),Terbuka:pill('n','○ Terbuka'),Eskalasi:pill('r','■ Eskalasi')};
+  const age=i=>i.buka?dd(i.buka,i.done||TODAY):null;
+  $('#t-isu').innerHTML=`<thead><tr><th>ID</th><th>Lokasi</th><th>Hambatan</th><th>Mitra instansi</th><th>PIC internal</th><th>Dibuka</th><th>Due date</th><th>Umur</th><th>Prioritas</th><th>Status</th></tr></thead><tbody>${I.map(r=>{const i=r.isu,o=overdue(i);return `<tr data-no="${r.no}"><td><b>${i.id}</b></td><td>${esc(r.desa)} / ${esc(r.dusun)}${dmy(r)}<small>${esc(r.kab)}</small></td><td>${esc(i.hamb)}<small>${esc(i.kat)}</small></td><td>${esc(i.mitra)}${i.reg?'':' <small>usulan</small>'}</td><td>${i.pic?esc(i.pic):'<span class="empty">belum ditetapkan</span>'}</td><td>${i.buka?fds(i.buka):BL}</td><td>${i.due?`<span class="${o?'dev-r':''}">${fds(i.due)}${o?' ■':''}</span>`:BL}</td><td>${age(i)!=null?age(i)+' hr':'–'}</td><td>${pp[i.prio]||''}</td><td>${sp[i.status]||(i.status?pill('n',esc(String(i.status).replace(' / belum pasti',''))):BL)}${i.kep?`<small>${esc(i.kep)}</small>`:''}</td></tr>`}).join('')||'<tr><td colspan="10" class="empty">Tidak ada isu pada filter ini.</td></tr>'}</tbody>`;
+  const kc=[...cnt(O,r=>KATG[r.isu.kat]||r.isu.kat)].sort((a,b)=>b[1]-a[1]);
   $('#kat').innerHTML=kc.length?hbars(kc,Math.max(...kc.map(a=>a[1]))):'<p class="empty">Tidak ada isu.</p>';
 }
 const FORUM=[['Jan 2027',[[6,'Rapat teknis'],[20,'Rapat teknis'],[28,'Pleno',1]]],['Feb 2027',[[3,'Rapat teknis'],[17,'Rapat teknis'],[25,'Pleno',1]]],['Mar 2027',[[3,'Rapat teknis'],[17,'Rapat teknis'],[25,'Pleno',1]]],['Apr 2027',[[7,'Rapat teknis'],[21,'Rapat teknis'],[28,'Evaluasi pilot',1]]]];
@@ -487,13 +648,15 @@ function detail(no){
   $('#dsub').textContent=`${r.kab} · Kec. ${r.kec} · ${r.unitN||'unit belum diisi'} · ${r.metode}`;
   const kv=a=>`<div class="kv">${a.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
   const s=r.s;
-  $('#dbody').innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${priPill(r)} ${kelasPill(r)} ${statPill[s.status]} ${r.siap==='siap'?pill('g','✓ Siap dijadwalkan'):r.siap==='hold'?'':pill('n','○ Data belum lengkap')} ${pill('n','Gate '+(r.gate??'?'))}</div>
+  $('#dbody').innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${priPill(r)} ${kelasPill(r)} ${statPill[s.status]} ${r.siap==='siap'?pill('g','✓ Siap dijadwalkan'):r.siap==='hold'||r.siap==='late'?'':pill('n','○ Data belum lengkap')} ${pill('n','Gate '+(r.gate??'?'))} ${r.dummy?pill('y','Data contoh'):''}</div>
   <h4>Administrasi</h4>${kv([['Kode desa',val(r.kode)],['Status desa (DB Okt 2026)',val(r.statusDesa)],['Survei',val(r.survei)],['Koordinat',r.la!=null?`${nf(r.la,4)}, ${nf(r.lo,4)}${r.coordFromSrc?' (SUMBER DATA)':''}`:BL],['P Des 2026',val(r.pDes)],['Capel',nf(r.capel)+' RT']])}
   <h4>Data teknis</h4>${kv([['Sumber',val(r.sumber)],['GI/pembangkit',val(r.namaSumber)],['Penyulang',val(r.penyulang)],['Kondisi sistem',val(r.kondisiSistem)],['JTM',val(r.jtm)+' kms'],['JTR',val(r.jtr)+' kms'],['GD',val(r.gd)+' kVA'],['Jumlah tiang',val(r.tiang)],['Jenis tiang',val(r.tiangJenis)],['PLTS',r.plts?nf(r.plts,1)+' kWp · BESS '+val(r.bess)+' kWh':'–']])}
   <h4>Kawasan, akses &amp; kelas kendala</h4>${kv([['Kawasan / izin',val(r.kawasan)],['Kondisi akses',val(r.akses)],['Durasi izin',r.durIzin!=null?r.durIzin+' hari':BL],['Durasi akses',r.durAkses!=null?r.durAkses+' hari':BL],['Kendala utama',val(r.kendala)],['Status kendala',val(r.statusKendala)]])}
   <p class="note" style="margin-top:0"><b>Alasan kelas:</b> ${esc(r.alasan||'belum diisi')}</p>
   <h4>Jadwal ${s.kind==='skenario'?'(skenario DJK Jan 2027)':s.kind==='aktual'?'(tervalidasi)':''}</h4>${s.ready?kv([['DJK',fd(s.djk)],['Material on site',fd(s.mos)],['Izin/akses selesai',fd(s.leadEnd)],['Mulai fisik',fd(s.start)],['Selesai fisik',fd(s.end)],['Siap tagih',fd(s.ready)],['Buffer cut-off',dd(s.ready,CUT)+' hari']]):`<p class="sub">${s.kind==='hold'?'HOLD: kajian alternatif trase / PLTS sebelum dijadwalkan.':'Belum dapat dihitung: durasi izin/akses belum ditetapkan.'}</p>`}
-  <h4>Isu &amp; investasi</h4>${kv([['Isu FPLI',r.issue?`${r.isu.id} · ${r.isu.prio}`:'–'],['Mitra (usulan)',r.issue?esc(r.isu.mitra):'–'],['PIC tindak lanjut',val(r.pic)],['Pagu historis 2026',r.pagu2026?'Rp '+nf(r.pagu2026/1e9,2)+' M':BL],['RAB 2027',val(r.rab)]])}
+  <h4>Isu &amp; investasi</h4>${kv([['Isu FPLI',r.issue?`${r.isu.id} · ${r.isu.prio}`:'–'],['Mitra (usulan)',r.issue?esc(r.isu.mitra):'–'],['PIC tindak lanjut',val(r.pic)],['Pagu',r.fin.pagu?'Rp '+nf(r.fin.pagu/1e9,2)+' M':BL],['RAB',r.fin.rab?'Rp '+nf(r.fin.rab/1e9,2)+' M':BL],['Kontrak',r.fin.kontrak?'Rp '+nf(r.fin.kontrak/1e9,2)+' M':'–'],['Realisasi bayar',r.fin.real?'Rp '+nf(r.fin.real/1e9,2)+' M':'–']])}
+  ${r.isu&&r.isu.reg?kv([['Isu dibuka',fd(r.isu.buka)],['Due date',fd(r.isu.due)],['Status isu',esc(r.isu.status)],['Keputusan',esc(r.isu.kep||'–')]]):''}
+  ${r.priC?`<h4>Gate &amp; PRI</h4>${kv([['Gate',r.gate+(r.gtgl?' · '+esc(r.gtgl):'')],['Hard-stop',r.hard?'Ya':'Tidak'],['Izin (maks 30)',r.priC[0]],['Akses (maks 25)',r.priC[1]],['Sistem (maks 25)',r.priC[2]],['Tiang (maks 10)',r.priC[3]],['Panjang jaringan (maks 10)',r.priC[4]],['Catatan',esc(r.gcat||'–')]])}`:''}
   ${r.kendalaP3?`<p class="note">Catatan sumber 2026: ${esc(r.kendalaP3)}</p>`:''}`;
   $('#dlg').showModal();
 }
@@ -510,7 +673,9 @@ let dl=null;window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{});
 $('#csv').addEventListener('click',async()=>{
   const X=rows(),v=cur();let head,body,name;
   const q=x=>{const s=x==null?'belum diisi':String(x);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  if(v==='isu'){head=['ID','Lokasi','Kabupaten','Hambatan','Kategori','Mitra (usulan)','PIC','Due date','Prioritas','Status'];body=X.filter(r=>r.issue).sort((a,b)=>a.isu.id.localeCompare(b.isu.id)).map(r=>[r.isu.id,r.desa+' / '+r.dusun,r.kab,r.isu.hamb,r.isu.kat,r.isu.mitra,r.isu.pic,null,r.isu.prio,r.isu.status]);name='register-isu-fpli';}
+  if(v==='progres'){const PM=prog();head=['No','Lokasi','Kabupaten','Minggu','Rencana %','Realisasi %','Deviasi %'];body=rows('tahun').filter(r=>PM[r.no]).map(r=>{const o=PM[r.no][PM[r.no].length-1];return[r.no,r.desa+' / '+r.dusun,r.kab,o.minggu,o.rencana,o.realisasi,+(o.realisasi-o.rencana).toFixed(1)]});name='progres-fisik';}
+  else if(v==='anggaran'){head=['No','Lokasi','Kabupaten','Tahun','Capel','Pagu','RAB','Kontrak','Realisasi'];body=X.map(r=>[r.no,r.desa+' / '+r.dusun,r.kab,r.tahun,r.capel,r.fin.pagu,r.fin.rab,r.fin.kontrak,r.fin.real]);name='anggaran-lisdes';}
+  else if(v==='isu'){head=['ID','Lokasi','Kabupaten','Hambatan','Kategori','Mitra (usulan)','PIC','Due date','Prioritas','Status'];body=X.filter(r=>r.issue).sort((a,b)=>a.isu.id.localeCompare(b.isu.id)).map(r=>[r.isu.id,r.desa+' / '+r.dusun,r.kab,r.isu.hamb,r.isu.kat,r.isu.mitra,r.isu.pic,r.isu.due?fd(r.isu.due):null,r.isu.prio,r.isu.status]);name='register-isu-fpli';}
   else if(v==='jadwal'){head=['No','Lokasi','Kabupaten','Jenis jadwal','DJK','Material on site','Izin/akses selesai','Mulai fisik','Selesai fisik','Siap tagih','Status'];body=X.map(r=>{const s=r.s;const f=d=>d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:null;return[r.no,r.desa+' / '+r.dusun,r.kab,s.kind,f(s.djk),f(s.mos),f(s.leadEnd),f(s.start),f(s.end),f(s.ready),({in:'Dalam cut-off',late:'Lewat cut-off',hold:'HOLD',na:'Belum dapat dihitung'})[s.status]]});name='jadwal-lisdes';}
   else{head=['No','Kabupaten','Kecamatan','Desa','Dusun','Unit','Metode','Capel','JTM kms','JTR kms','GD kVA','Tiang','Kawasan/izin','Akses','Kendala utama','PRI','Kelas','Status cut-off','Gate'];body=X.map(r=>[r.no,r.kab,r.kec,r.desa,r.dusun,r.unitN,r.metode,r.capel,r.jtm,r.jtr,r.gd,r.tiang,r.kawasan,r.akses,r.kendala,r.pri,r.kelas,r.statusCutoff,r.gate]);name='kesiapan-lisdes';}
   const csv='﻿'+[head,...body].map(a=>a.map(q).join(';')).join('\r\n');
@@ -520,7 +685,7 @@ $('#csv').addEventListener('click',async()=>{
 });
 
 
-const V=['ringkasan','peta','jadwal','isu'];
+const V=['ringkasan','peta','jadwal','progres','anggaran','isu','laporan'];
 let view=V.includes(location.hash.slice(1))?location.hash.slice(1):'ringkasan';
 const cur=()=>view;
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();view=a.dataset.v;try{localStorage.setItem('lisdes-v',view)}catch(_){}render();scrollTo(0,0)}));
@@ -528,9 +693,10 @@ try{const sv=localStorage.getItem('lisdes-v');if(!location.hash&&V.includes(sv))
 function render(){
   if(!D)return;
   const X=rows(),v=cur();
-  V.forEach((k,i)=>{$('#v-'+k).hidden=k!==v;document.querySelector(`nav a[data-v=${k}]`)[k===v?'setAttribute':'removeAttribute']('aria-current','page');if(k===v)$('#pg').textContent=`Halaman ${i+1} / 4`});
-  $('#ntot').textContent=R.length;
-  ({ringkasan,peta,jadwal,isu})[v](X);
+  V.forEach((k,i)=>{$('#v-'+k).hidden=k!==v;document.querySelector(`nav a[data-v=${k}]`)[k===v?'setAttribute':'removeAttribute']('aria-current','page');if(k===v)$('#pg').textContent=`Halaman ${i+1} / ${V.length}`});
+  const nr=R.filter(r=>!r.dummy).length,nd=R.length-nr;
+  $('#ntot').textContent=nd&&dmOn()?`Prototipe · ${nr} lokasi asli + ${nd} data contoh`:`Prototipe · ${nr} lokasi sampel`;
+  ({ringkasan,peta,jadwal,progres,anggaran,isu,laporan})[v](v==='progres'?rows('tahun'):X);
 }
 const ro=new ResizeObserver(()=>{if(MAP)MAP.invalidateSize()});ro.observe($('#map'));
 
@@ -542,7 +708,7 @@ let tok=null,timer=null,busy=false;
 try{tok=sessionStorage.getItem('lisdes-tok')}catch(_){}
 const hm=d=>`${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`;
 function setData(nd){
-  const sig=JSON.stringify(nd.rows)+JSON.stringify(nd.cap)+JSON.stringify(nd.lead);
+  const sig=JSON.stringify(nd.rows)+JSON.stringify(nd.cap)+JSON.stringify(nd.lead)+JSON.stringify(nd.dummy||null);
   const changed=setData.sig&&setData.sig!==sig;setData.sig=sig;
   D=nd;R=derive(D);numberIssues();fillFilters();
   const a=D.asOf.split('-');$('#asof').textContent=`${+a[2]} ${MON[+a[1]-1]} ${a[0]}`;
