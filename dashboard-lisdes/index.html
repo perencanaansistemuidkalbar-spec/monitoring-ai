@@ -162,6 +162,10 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
 .dmy{font-size:11px;font-weight:700;color:var(--y);background:var(--ybg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .bar label.chk{padding:0 10px;min-height:40px;font-size:13.5px;color:var(--ink);cursor:pointer}.bar label.chk input{width:18px;height:18px;accent-color:var(--blue)}
 .scurve svg{width:100%;height:auto;display:block;overflow:visible}.scurve text{font-size:11px;fill:var(--mute)}
+.scurve text.sc-ax{font-size:12.5px;font-weight:600}.scurve .sc-tag text{fill:#fff;font-size:12px;font-weight:700}.scurve text.sc-pl{fill:var(--mute);font-size:12px;font-weight:600}.scurve text.sc-end{font-size:15px;font-weight:800}.scurve text.sc-today{fill:var(--r);font-size:11.5px;font-weight:700}.scurve text.sc-tt{fill:#fff;font-size:12px}.scurve .sc-hit{cursor:crosshair}
+.sc-head{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}.sc-head div{background:var(--track);border-radius:10px;padding:7px 10px}.sc-head span{display:block;font-size:11.5px;color:var(--mute)}.sc-head b{font-size:19px;font-variant-numeric:tabular-nums}
+table.sc-m{margin-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums}table.sc-m th,table.sc-m td{text-align:right;padding:5px 8px}table.sc-m th:first-child,table.sc-m td:first-child{text-align:left;color:var(--mute)}
+@media print{.sc-hit,#sc-tip{display:none}}
 .pb{height:10px;background:var(--track);border-radius:6px;position:relative;min-width:90px}.pb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue)}.pb b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:1px}
 .dev-r{color:var(--r);font-weight:600}.dev-g{color:var(--g);font-weight:600}.dev-y{color:var(--y);font-weight:600}
 .trio{display:grid;gap:2px}.trio .tr{height:9px}
@@ -220,7 +224,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
   <span class="proto" id="ntot">Prototipe</span>
 </div>
 <main>
-
+<!-- RINGKASAN -->
 <section class="view" id="v-ringkasan">
   <div class="grid kpis" id="kpis"></div>
   <div class="grid c3">
@@ -235,7 +239,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     <div class="card"><h2>Kelengkapan data input usulan</h2><p class="sub">Persentase lokasi yang kolomnya sudah terisi · prioritas pelengkapan sebelum Gate 2</p><div class="cmp" id="lengkap"></div></div>
   </div>
 </section>
-
+<!-- PETA -->
 <section class="view" id="v-peta" hidden>
   <div class="grid c21">
     <div class="card"><h2>Peta sebaran lokasi usulan Lisdes 2027</h2><p class="sub">Warna = kelas kendala · bentuk = metode · ukuran = capel · klik titik untuk detail</p>
@@ -261,7 +265,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     </div>
   </div>
 </section>
-
+<!-- JADWAL -->
 <section class="view" id="v-jadwal" hidden>
   <div class="grid kpis" id="kpis-j"></div>
   <div class="grid c31">
@@ -275,20 +279,22 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     </div>
   </div>
 </section>
-
+<!-- PROGRES -->
 <section class="view" id="v-progres" hidden>
   <div class="grid kpis" id="kpis-p"></div>
   <div class="grid c21">
     <div class="card"><h2>Kurva-S progres fisik</h2><p class="sub">Rencana vs realisasi kumulatif mingguan, tertimbang nilai kontrak · lokasi konstruksi berjalan (filter tahun tidak berlaku di halaman ini)</p>
+      <div class="sc-head" id="sc-head"></div>
       <div class="scurve" id="scurve"></div>
-      <div class="legs"><span><i style="background:var(--mute)"></i>Rencana</span><span><i style="background:var(--blue);height:4px"></i>Realisasi</span><span><i style="background:var(--r);width:2px;height:12px"></i>Hari ini</span></div>
+      <div class="legs"><span><i style="background:var(--mute)"></i>Rencana (putus-putus)</span><span><i style="background:var(--blue);height:4px"></i>Realisasi</span><span><i style="background:var(--r);opacity:.35;height:10px"></i>Selisih ke rencana</span><span><i style="background:var(--r);width:2px;height:12px"></i>Hari ini</span><span>Arahkan kursor ke grafik untuk angka mingguan</span></div>
+      <div class="scroll" id="sc-tbl"></div>
       <div class="note" id="p-note"></div></div>
     <div class="card"><h2>Realisasi per kabupaten</h2><p class="sub">Minggu terakhir · garis = rencana</p><div id="p-kab"></div></div>
   </div>
   <div class="card" style="margin-top:14px"><h2>Progres per lokasi</h2><p class="sub">Garis hitam = rencana minggu ini · deviasi = realisasi − rencana · klik baris untuk detail</p>
     <div class="scroll"><table class="stack" id="t-progres"></table></div></div>
 </section>
-
+<!-- ANGGARAN -->
 <section class="view" id="v-anggaran" hidden>
   <div class="grid kpis" id="kpis-a"></div>
   <div class="grid c21">
@@ -298,7 +304,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
   <div class="card" style="margin-top:14px"><h2>Rincian anggaran per lokasi</h2><p class="sub">Selisih = RAB terhadap pagu · klik baris untuk detail</p>
     <div class="scroll"><table class="stack" id="t-anggaran"></table></div></div>
 </section>
-
+<!-- ISU -->
 <section class="view" id="v-isu" hidden>
   <div class="grid kpis" id="kpis-i"></div>
   <div class="grid">
@@ -324,7 +330,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
     </div>
   </div>
 </section>
-
+<!-- LAPORAN -->
 <section class="view" id="v-laporan" hidden>
   <div class="noprint" style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap"><p class="sub" style="margin:0">KPI pilot PRG / FPLI dan laporan bulanan otomatis mengikuti filter di atas. Gunakan tombol cetak untuk menyimpan PDF.</p><button class="btn" id="print" type="button">Cetak / simpan PDF</button></div>
   <div class="grid kpis" id="kpis-l" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))"></div>
@@ -2475,7 +2481,7 @@ const CUT=new Date(2027,11,31);
 const MITRA={'Cagar Alam':['BKSDA Kalbar','Kawasan konservasi','Trase melintasi Cagar Alam'],'Hutan Lindung':['BPKH Wil. III / KPH','Kawasan hutan','Persetujuan kawasan Hutan Lindung'],'Hutan Produksi':['BPKH Wil. III / KPH','Kawasan hutan','Persetujuan kawasan Hutan Produksi'],'Jalan Nasional':['BPJN Kalbar','Infrastruktur','Persetujuan lintas Jalan Nasional'],'Lintas Sungai':['BWS Kalimantan I','Infrastruktur','Persetujuan lintas sungai'],'Akses rusak berat':['Pemkab (PUPR)','Akses & logistik','Akses rusak berat, tidak dapat dilalui kendaraan'],'Tidak ada akses':['Pemkab','Akses & logistik','Tidak ada akses darat']};
 const KATG={'Kawasan konservasi':'Kawasan hutan & konservasi','Kawasan hutan':'Kawasan hutan & konservasi','Infrastruktur':'Infrastruktur (jalan/sungai)','Akses & logistik':'Akses & logistik'};
 
-
+// ---- derive per-location fields
 const TODAY=new Date(2026,11,14);
 function derive(D){const DM=D.dummy||{};const by=(a,k)=>{const m={};(a||[]).forEach(o=>m[o[k]]=o);return m};
   const GT=by(DM.gate,'no'),IS=by(DM.isu,'no'),RB=by(DM.rab,'no');
@@ -2495,7 +2501,7 @@ function derive(D){const DM=D.dummy||{};const by=(a,k)=>{const m={};(a||[]).forE
   const g=GT[r.no];if(g){x.gate=g.gate;x.hard=g.hardStop==='Ya';x.gtgl=g.tglGate;x.gcat=g.catatan;x.priC=[g.priIzin,g.priAkses,g.priSistem,g.priTiang,g.priPanjang];}
   const f=RB[r.no];x.fin=f?{pagu:f.pagu,rab:f.rab,kontrak:f.kontrak,real:f.realisasi}:{pagu:r.pagu2026??null,rab:typeof r.rab==='number'?r.rab:null,kontrak:null,real:null};
   x.siap=r.statusCutoff==='Dalam cut-off'?'siap':r.statusCutoff==='HOLD'?'hold':r.statusCutoff==='Lewat cut-off'?'late':'belum';
-  
+  // schedule
   const s={};
   if(r.siapTagih){s.kind='aktual';s.djk=pd(r.djk);s.mos=pd(r.mos);s.start=pd(r.mulai);s.end=pd(r.selesai);s.ready=pd(r.siapTagih);s.leadEnd=add(s.djk,(r.validasi||0)+Math.max(r.durIzin||0,r.durAkses||0));}
   else if(r.statusCutoff==='HOLD'){s.kind='hold';}
@@ -2527,7 +2533,7 @@ function kpiCalc(X){
 const kband=(v,t)=>v==null?'n':v>=t?'g':v>=t*0.7?'y':'r';
 function numberIssues(){let n=0;R.filter(r=>r.issue&&!r.isu.reg).sort((a,b)=>({Kritis:0,Tinggi:1,Sedang:2}[a.isu.prio]-{Kritis:0,Tinggi:1,Sedang:2}[b.isu.prio])||a.no-b.no).forEach(r=>r.isu.id='ISU-'+String(++n).padStart(2,'0'));}
 
-
+// ---- filters
 const F=[['tahun','tahun','Tahun usulan'],['kab','kab','Kabupaten'],['unit','unitN','Unit pelaksana'],['metode','metode','Metode'],['kelas','kelas','Kelas kendala']];
 let st={};try{st=JSON.parse(localStorage.getItem('lisdes-f')||'{}')}catch(e){}
 function fillFilters(){for(const[id,k]of F){const el=$('#f-'+id);const curv=el.value||st[id]||'';const vals=[...new Set(R.filter(r=>!r.dummy||$('#f-dummy').checked).map(r=>r[k]).filter(v=>v!=null))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true}));
@@ -2692,12 +2698,35 @@ function progres(X){
     kpi('Deviasi',`${L[2]-L[1]>=0?'+':''}${nf(L[2]-L[1],1)}`,'%',L[2]-L[1]<-5?'■ di bawah rencana':'✓ sesuai rencana'),
     kpi('Lokasi terlambat > 10%',nf(late.length),'lokasi',late.length?late.slice(0,3).map(r=>esc(r.desa)).join(', ')+(late.length>3?' …':''):'tidak ada'),
     kpi('JTM terpasang (estimasi)',nf(P.reduce((a,r)=>a+(r.jtm||0)*last(r).realisasi/100,0),1),'kms',`dari ${nf(P.reduce((a,r)=>a+(r.jtm||0),0),1)} kms rencana`)].join('');
-  if(!agg.length){$('#scurve').innerHTML='<p class="empty">Belum ada data progres mingguan (tab DUMMY_PROGRES).</p>';$('#p-kab').innerHTML='';$('#t-progres').innerHTML='';$('#p-note').textContent='';return}
-  const Wd=640,H=240,pl=34,pb=24,x=i=>pl+i/(agg.length-1||1)*(Wd-pl-8),y=v=>8+(100-v)/100*(H-8-pb);
-  const path=k=>agg.map((a,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(a[k]).toFixed(1)}`).join('');
-  const grid=[0,25,50,75,100].map(v=>`<line x1="${pl}" x2="${Wd-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
-  const xl=agg.map((a,i)=>{const d=pd(a[0]);return d.getDate()<=7?`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${MON[d.getMonth()]}</text>`:''}).join('');
-  $('#scurve').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Kurva S rencana dan realisasi">${grid}${xl}<path d="${path(1)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(2)}" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="${x(agg.length-1)}" x2="${x(agg.length-1)}" y1="8" y2="${H-pb}" stroke="var(--r)" stroke-width="1.5"/>${agg.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a[2])}" r="2.5" fill="var(--blue)"><title>${fd(pd(a[0]))}: rencana ${nf(a[1],1)}%, realisasi ${nf(a[2],1)}%</title></circle>`).join('')}</svg>`;
+  if(!agg.length){$('#scurve').innerHTML='<p class="empty">Belum ada data progres mingguan (tab DUMMY_PROGRES).</p>';$('#sc-head').innerHTML='';$('#sc-tbl').innerHTML='';$('#p-kab').innerHTML='';$('#t-progres').innerHTML='';$('#p-note').textContent='';return}
+  const Wd=680,H=300,pl=40,pr=62,pt=26,pb=30,x=i=>pl+i/(agg.length-1||1)*(Wd-pl-pr),y=v=>pt+(100-Math.max(0,Math.min(100,v)))/100*(H-pt-pb);
+  const pts=k=>agg.map((a,i)=>[x(i),y(a[k])]);
+  const line=p=>p.map((q,i)=>`${i?'L':'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join('');
+  const PR=pts(1),RE=pts(2),n=agg.length-1,yb=y(0);
+  const area=`${line(RE)}L${RE[n][0].toFixed(1)},${yb}L${RE[0][0].toFixed(1)},${yb}Z`;
+  const gap=`${line(PR)}${RE.slice().reverse().map(q=>`L${q[0].toFixed(1)},${q[1].toFixed(1)}`).join('')}Z`;
+  const grid=[0,20,40,60,80,100].map(v=>`<line x1="${pl}" x2="${Wd-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
+  const mi=agg.map((a,i)=>i).filter(i=>i===n||pd(agg[i+1][0]).getMonth()!==pd(agg[i][0]).getMonth());
+  const xl=agg.map((a,i)=>{const d=pd(a[0]);return d.getDate()<=7?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="sc-ax">${MON[d.getMonth()]}</text>`:''}).join('');
+  const tag=(cx,cy,txt,c,up)=>{const w=txt.length*7.4+12,yy=up?cy-25:cy+8;return `<g class="sc-tag"><rect x="${(cx-w/2).toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="17" rx="8.5" fill="${c}"/><text x="${cx.toFixed(1)}" y="${(yy+12.5).toFixed(1)}" text-anchor="middle">${txt}</text></g>`};
+  const labs=mi.filter(i=>i!==n&&agg[i][1]>=3).map(i=>{const up=agg[i][2]>=agg[i][1];return tag(RE[i][0],RE[i][1],nf(agg[i][2],1)+'%','var(--blue)',up)+`<text x="${PR[i][0].toFixed(1)}" y="${(up?PR[i][1]+16:PR[i][1]-8).toFixed(1)}" text-anchor="middle" class="sc-pl">${nf(agg[i][1],1)}%</text>`}).join('');
+  const dv=L[2]-L[1],ex=RE[n][0]+8;
+  const end=`<circle cx="${PR[n][0]}" cy="${PR[n][1]}" r="4" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/><circle cx="${RE[n][0]}" cy="${RE[n][1]}" r="9" fill="var(--blue)" opacity=".18"/><circle cx="${RE[n][0]}" cy="${RE[n][1]}" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>
+    <text x="${ex}" y="${(PR[n][1]+(PR[n][1]<=RE[n][1]?-4:14)).toFixed(1)}" class="sc-end sc-pl">${nf(L[1],1)}%</text><text x="${ex}" y="${(RE[n][1]+(PR[n][1]<=RE[n][1]?16:-4)).toFixed(1)}" class="sc-end" style="fill:var(--blue)">${nf(L[2],1)}%</text>`;
+  const hit=agg.map((a,i)=>`<rect class="sc-hit" data-i="${i}" x="${(x(i)-(Wd-pl-pr)/(n||1)/2).toFixed(1)}" y="${pt}" width="${((Wd-pl-pr)/(n||1)).toFixed(1)}" height="${H-pt-pb}" fill="transparent"/>`).join('');
+  $('#sc-head').innerHTML=`<div><span>Rencana</span><b>${nf(L[1],1)}%</b></div><div><span>Realisasi</span><b style="color:var(--blue)">${nf(L[2],1)}%</b></div><div><span>Deviasi</span><b class="dev-${dv<=-10?'r':dv<=-5?'y':'g'}">${dv>=0?'+':''}${nf(dv,1)}%</b></div><div><span>Posisi</span><b>${fds(pd(L[0]))}</b></div>`;
+  $('#scurve').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Kurva S rencana dan realisasi"><defs><linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".38"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".02"/></linearGradient></defs>
+    ${grid}${xl}<path d="${area}" fill="url(#scg)"/><path d="${gap}" fill="var(--r)" opacity=".10"/>
+    <path d="${line(PR)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <path d="${line(RE)}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${mi.filter(i=>i!==n).map(i=>`<circle cx="${RE[i][0]}" cy="${RE[i][1]}" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>`).join('')}
+    <line x1="${RE[n][0]}" x2="${RE[n][0]}" y1="${pt-10}" y2="${yb}" stroke="var(--r)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${RE[n][0]}" y="${pt-14}" text-anchor="middle" class="sc-today">Hari ini</text>
+    ${labs}${end}<g id="sc-tip" style="display:none;pointer-events:none"><line id="sc-tl" y1="${pt}" y2="${yb}" stroke="var(--ink)" stroke-opacity=".25"/><rect id="sc-tb" width="168" height="58" rx="6" fill="var(--navy)" opacity=".94"/><text id="sc-t1" class="sc-tt" font-weight="700"></text><text id="sc-t2" class="sc-tt"></text><text id="sc-t3" class="sc-tt"></text></g>${hit}</svg>`;
+  $('#scurve').onmousemove=e=>{const h=e.target.closest&&e.target.closest('.sc-hit'),g=$('#sc-tip');if(!h){g.style.display='none';return}const i=+h.dataset.i,a=agg[i],cx=x(i),bx=cx+176>Wd?cx-176:cx+8,by=Math.max(pt,Math.min(RE[i][1]-27,yb-56));
+    g.style.display='';$('#sc-tl').setAttribute('x1',cx);$('#sc-tl').setAttribute('x2',cx);$('#sc-tb').setAttribute('x',bx);$('#sc-tb').setAttribute('y',by);
+    [['sc-t1',fd(pd(a[0]))],['sc-t2','Rencana '+nf(a[1],1)+'%'],['sc-t3','Realisasi '+nf(a[2],1)+'%  ('+(a[2]-a[1]>=0?'+':'')+nf(a[2]-a[1],1)+')']].forEach(([id,t],k)=>{const el=$('#'+id);el.textContent=t;el.setAttribute('x',bx+9);el.setAttribute('y',by+18+k*16)})};
+  $('#scurve').onmouseleave=()=>{const g=$('#sc-tip');if(g)g.style.display='none'};
+  $('#sc-tbl').innerHTML=`<table class="sc-m"><thead><tr><th></th>${mi.map(i=>`<th>${MON[pd(agg[i][0]).getMonth()]}</th>`).join('')}</tr></thead><tbody><tr><td>Rencana</td>${mi.map(i=>`<td>${nf(agg[i][1],1)}%</td>`).join('')}</tr><tr><td>Realisasi</td>${mi.map(i=>`<td><b style="color:var(--blue)">${nf(agg[i][2],1)}%</b></td>`).join('')}</tr><tr><td>Deviasi</td>${mi.map(i=>{const d=agg[i][2]-agg[i][1];return `<td class="dev-${d<=-10?'r':d<=-5?'y':'g'}">${d>=0?'+':''}${nf(d,1)}</td>`}).join('')}</tr></tbody></table>`;
   $('#p-note').innerHTML=late.length?`<b>Perlu perhatian.</b> ${late.length} lokasi tertinggal lebih dari 10% dari rencana: ${late.map(r=>esc(`${r.desa} (${nf(last(r).realisasi-last(r).rencana,1)}%)`)).join(', ')}. Usulkan percepatan (tambah tim / material) di rapat koordinasi.`:'Seluruh lokasi berjalan sesuai rencana (deviasi > −10%).';
   const kabs=[...new Set(P.map(r=>r.kab))].map(k=>{const a=P.filter(r=>r.kab===k);const W=a.reduce((s,r)=>s+w(r),0);return[k,a.reduce((s,r)=>s+last(r).realisasi*w(r),0)/W,a.reduce((s,r)=>s+last(r).rencana*w(r),0)/W,a.length]}).sort((a,b)=>a[1]-a[2]-(b[1]-b[2]));
   $('#p-kab').innerHTML=kabs.map(([k,re,pl,n])=>`<div class="hb" data-k="kab:${esc(k)}"><span>${esc(k)} <small style="color:var(--mute)">(${n})</small></span><div class="pb"><i style="width:${re}%;background:var(--${re-pl<=-10?'r':re-pl<=-5?'y':'blue'})"></i><b style="left:${pl}%"></b></div><span class="n">${nf(re,0)}%</span></div>`).join('');
@@ -2833,7 +2862,7 @@ $('#csv').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(csv.slice(1));toast('Tabel disalin, tempel ke Excel')}catch(e){toast('Unduhan tidak tersedia di tampilan ini')}
 });
 
-
+// ---- routing
 const V=['ringkasan','peta','jadwal','progres','anggaran','isu','laporan'];
 let view=V.includes(location.hash.slice(1))?location.hash.slice(1):'ringkasan';
 const cur=()=>view;
