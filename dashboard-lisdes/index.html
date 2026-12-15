@@ -77,7 +77,10 @@ h2{font-size:15.5px;margin:0}.sub{font-size:12.5px;color:var(--mute);margin:2px 
 .c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:14px}
 .c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c21{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.c31{grid-template-columns:minmax(0,3fr) minmax(0,1.1fr)}
 @media(max-width:980px){.c2,.c21,.c31{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}.side nav{flex-direction:row;flex-wrap:wrap}.side nav a{border-left:0;border-bottom:3px solid transparent}.side nav a[aria-current=page]{border-bottom-color:var(--yel)}.sidefoot{margin-top:0}}
+.mtop,.scrim{display:none}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;height:100vh;height:100dvh;width:min(284px,84vw);z-index:900;transform:translateX(-105%);transition:transform .22s ease,visibility .22s;visibility:hidden}.shell.nav-open .side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.4)}.shell.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(6,16,32,.5);z-index:899}.mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--navy),#0a1f3a);color:#fff;padding:8px 12px;min-height:52px}.mnav{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;flex:none}.mnav:focus-visible{outline:2px solid var(--yel);outline-offset:2px}.mtop .lg-emb{width:34px;height:34px;border-radius:8px}.mtop .lg-emb img{width:48px;left:-7px}.mtop .mt{min-width:0;line-height:1.2}.mtop .mt b{display:block;font-size:15px}.mtop .mt small{display:block;font-size:12px;color:#f7c948;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mclose{display:grid!important;place-items:center;position:absolute;top:12px;right:10px;width:36px;height:36px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}.side .brand{padding-right:40px}}
+.mclose{display:none}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 .hb{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;padding:3px 0;cursor:pointer;border-radius:6px}
 .hb:hover{background:var(--track)}
 .hb .tr{height:14px;background:var(--track);border-radius:4px;overflow:hidden}.hb .f{height:100%;background:var(--blue);border-radius:4px}
@@ -163,7 +166,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 24px;font-size:12.
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
-@media(max-width:600px){.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar label{flex-direction:column;align-items:flex-start;gap:0;padding:4px 8px 0}.bar select{max-width:100%;width:100%;padding:2px 0 6px;min-height:0}.proto{grid-column:1/-1;justify-self:start}.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}.side nav{flex-direction:row;flex-wrap:wrap}.side nav a{min-height:40px;padding:8px 10px;font-size:13.5px;border-left:0;border-bottom:3px solid transparent}.side nav a[aria-current=page]{border-bottom-color:var(--yel)}.sidefoot{margin-top:0;grid-template-columns:minmax(0,1fr) auto;align-items:center}.sidefoot .who{grid-column:1/-1}.proto{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(max-width:600px){.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar label{flex-direction:column;align-items:flex-start;gap:0;padding:4px 8px 0}.bar select{max-width:100%;width:100%;padding:2px 0 6px;min-height:0}.proto{grid-column:1/-1;justify-self:start}.proto{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 .dmy{font-size:11px;font-weight:700;color:var(--y);background:var(--ybg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .bar label.chk{padding:0 10px;min-height:40px;font-size:13.5px;color:var(--ink);cursor:pointer}.bar label.chk input{width:18px;height:18px;accent-color:var(--blue)}
 .scurve svg{width:100%;height:auto;display:block;overflow:visible}.scurve text{font-size:11px;fill:var(--mute)}
@@ -198,7 +201,8 @@ table.sc-m{margin-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums}ta
 </div>
 <div id="boot" class="boot">Memuat…</div>
 <div id="app" class="shell" hidden>
-<aside class="side">
+<aside class="side" id="side">
+  <button class="mclose" id="mclose" type="button" aria-label="Tutup menu">&times;</button>
   <div class="brand"><div class="lg-emb"><img class="lg-img" alt=""></div>
     <div><b>Dashboard Lisdes</b><small>UID Kalimantan Barat · Perencanaan Lisdes 2027</small></div></div>
   <nav aria-label="Halaman">
@@ -216,7 +220,9 @@ table.sc-m{margin-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums}ta
     <div class="who">Masuk sebagai <b id="who">—</b> · <button class="lnk" id="logout" type="button">Keluar</button></div>
   </div>
 </aside>
+<div class="scrim" id="scrim"></div>
 <div class="content">
+<div class="mtop"><button class="mnav" id="mnav" type="button" aria-label="Buka menu" aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="lg-emb"><img class="lg-img" alt=""></div><div class="mt"><b>Dashboard Lisdes</b><small id="mview">Ringkasan</small></div></div>
 <div class="bar" role="group" aria-label="Filter">
   <label>Tahun usulan <select id="f-tahun"></select></label>
   <label>Kabupaten <select id="f-kab"></select></label>
@@ -2872,11 +2878,14 @@ const V=['ringkasan','peta','jadwal','progres','anggaran','isu','laporan'];
 let view=V.includes(location.hash.slice(1))?location.hash.slice(1):'ringkasan';
 const cur=()=>view;
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();view=a.dataset.v;try{localStorage.setItem('lisdes-v',view)}catch(_){}render();scrollTo(0,0)}));
+const navOpen=o=>{$('#app').classList.toggle('nav-open',o);$('#mnav').setAttribute('aria-expanded',o?'true':'false');if(o)setTimeout(()=>{const c=document.querySelector('.side nav a[aria-current=page]')||document.querySelector('.side nav a');c&&c.focus()},60);else if(document.activeElement&&$('#side').contains(document.activeElement))$('#mnav').focus()};
+$('#mnav').addEventListener('click',()=>navOpen(!$('#app').classList.contains('nav-open')));$('#mclose').addEventListener('click',()=>navOpen(false));$('#scrim').addEventListener('click',()=>navOpen(false));
+document.querySelectorAll('.side nav a').forEach(a=>a.addEventListener('click',()=>navOpen(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#app').classList.contains('nav-open'))navOpen(false)});
 try{const sv=localStorage.getItem('lisdes-v');if(!location.hash&&V.includes(sv))view=sv}catch(_){}
 function render(){
   if(!D)return;
   const X=rows(),v=cur();
-  V.forEach((k,i)=>{$('#v-'+k).hidden=k!==v;document.querySelector(`nav a[data-v=${k}]`)[k===v?'setAttribute':'removeAttribute']('aria-current','page');if(k===v)$('#pg').textContent=`Halaman ${i+1} / ${V.length}`});
+  V.forEach((k,i)=>{$('#v-'+k).hidden=k!==v;document.querySelector(`nav a[data-v=${k}]`)[k===v?'setAttribute':'removeAttribute']('aria-current','page');if(k===v){$('#pg').textContent=`Halaman ${i+1} / ${V.length}`;const mv=$('#mview');if(mv)mv.textContent=document.querySelector(`nav a[data-v=${k}]`).textContent.trim()}});
   const nr=R.filter(r=>!r.dummy).length,nd=R.length-nr;
   $('#ntot').textContent=nd&&dmOn()?`Prototipe · ${nr} lokasi asli + ${nd} data contoh`:`Prototipe · ${nr} lokasi sampel`;
   ({ringkasan,peta,jadwal,progres,anggaran,isu,laporan})[v](v==='progres'?rows('tahun'):X);
