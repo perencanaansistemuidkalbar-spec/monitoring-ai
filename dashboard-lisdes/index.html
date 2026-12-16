@@ -2494,6 +2494,7 @@ const KATG={'Kawasan konservasi':'Kawasan hutan & konservasi','Kawasan hutan':'K
 
 // ---- derive per-location fields
 const TODAY=new Date(2026,11,14);
+const GEO_DESA={'61.12.04.2002':[-0.3585524,109.5943585]};
 function derive(D){const DM=D.dummy||{};const by=(a,k)=>{const m={};(a||[]).forEach(o=>m[o[k]]=o);return m};
   const GT=by(DM.gate,'no'),IS=by(DM.isu,'no'),RB=by(DM.rab,'no');
   const all=D.rows.map(r=>({...r,dummy:false})).concat((DM.lokasi||[]).map(r=>({...r,dummy:true})));
@@ -2503,7 +2504,7 @@ function derive(D){const DM=D.dummy||{};const by=(a,k)=>{const m={};(a||[]).forE
   x.kelas=r.gSim||'Belum dinilai';
   x.lvl=/^G\d$/.test(x.kelas)?+x.kelas[1]:null;
   x.grp=x.lvl==null?'n':x.lvl<=1?'g':x.lvl<=5?'y':'r';
-  x.la=r.lat??r.srcLat;x.lo=r.lon??r.srcLon;x.coordFromSrc=r.lat==null&&r.srcLat!=null;
+  const gref=GEO_DESA[r.kode];x.la=r.lat??r.srcLat??(gref?gref[0]:null);x.lo=r.lon??r.srcLon??(gref?gref[1]:null);x.coordFromSrc=r.lat==null&&r.srcLat!=null;x.coordFromRef=r.lat==null&&r.srcLat==null&&!!gref;
   {const k=khAt(x.la,x.lo);x.khF=k?k.f:null;x.khNama=k?k.n:'';const sc=FOREST.includes(x.kawasan)?x.kawasan:'Non',gc=k?KH_CAT[k.f]:'Non';x.khBeda=x.la!=null&&sc!==gc;}
   x.jt=x.la!=null?jtNear(x.la,x.lo):null;x.jtKm=x.jt?x.jt.km:null;x.jtPendek=x.jt&&x.jtm!=null&&x.jtm>0&&x.jtm<x.jt.km*0.9&&!/PLTS/i.test(x.metode||'');
   x.pri=typeof r.skor==='number'?r.skor:null;
@@ -2648,8 +2649,8 @@ function peta(X){
       if(r.jt&&$('#ly-jr').checked){L.polyline([[r.la,r.lo],r.jt.pt],{color:'#111',weight:1.5,dashArray:'5 4',opacity:.8}).bindTooltip(`${nf(r.jt.km,r.jt.km<10?2:1)} km ke JTM`,{sticky:true}).addTo(MK);L.circleMarker(r.jt.pt,{radius:3,color:'#111',fillColor:'#fff',fillOpacity:1,weight:1.5}).addTo(MK)}});
     if(pts.length&&!FIT){FIT=true;setTimeout(()=>{MAP.invalidateSize();MAP.fitBounds(pts,{padding:[40,40],maxZoom:9})},120)}
     else setTimeout(()=>MAP.invalidateSize(),60);}
-  const nc=X.filter(r=>r.la==null),fs=X.filter(r=>r.coordFromSrc).length;
-  $('#nocoord').innerHTML=(nc.length?`<div class="warn" style="margin-bottom:8px">⚠ ${nc.length} lokasi tanpa koordinat: ${nc.map(r=>esc(`${r.desa} (${r.kab})`)).join(', ')}</div>`:'')+(fs?`<p class="sub" style="margin:0 0 8px">${fs} titik memakai koordinat dari tab SUMBER DATA karena kolom Latitude/Longitude di INPUT USULAN masih kosong.</p>`:'');
+  const nc=X.filter(r=>r.la==null),fs=X.filter(r=>r.coordFromSrc).length,fr=X.filter(r=>r.coordFromRef);
+  $('#nocoord').innerHTML=(nc.length?`<div class="warn" style="margin-bottom:8px">⚠ ${nc.length} lokasi tanpa koordinat: ${nc.map(r=>esc(`${r.desa} (${r.kab})`)).join(', ')}</div>`:'')+(fs?`<p class="sub" style="margin:0 0 8px">${fs} titik memakai koordinat dari tab SUMBER DATA karena kolom Latitude/Longitude di INPUT USULAN masih kosong.</p>`:'')+(fr.length?`<p class="sub" style="margin:0 0 8px">${fr.length} titik memakai koordinat pusat desa (OpenStreetMap) karena belum ada di sheet: ${fr.map(r=>esc(r.desa)).join(', ')}. Isi kolom M/N di INPUT USULAN untuk titik yang lebih tepat.</p>`:'');
   {const P=X.filter(r=>r.la!=null),In=P.filter(r=>r.khF),Bd=P.filter(r=>r.khBeda),c=cnt(In,r=>r.khF);
    $('#kh-leg').innerHTML=KH_F.map(f=>`<span title="${KH_N[f]}"><i class="dot" style="background:${KH_C[f]};border-radius:2px"></i>${f}</span>`).join('');
    $('#kh-sum').innerHTML=khLoad()?`<div class="note" style="margin-top:8px"><b>Cek otomatis kawasan hutan:</b> ${In.length} dari ${P.length} lokasi bertitik berada di kawasan hutan${In.length?' ('+[...c].sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ')+')':''}${In.length?': '+In.map(r=>esc(`${r.no}. ${r.desa} (${r.khF})`)).join(', '):''}.${Bd.length?`<br>⚠ ${Bd.length} lokasi berbeda dengan isian kolom Kawasan di sheet: ${Bd.map(r=>esc(`${r.no}. ${r.desa} (sheet: ${r.kawasan||'kosong'}, peta: ${r.khF||'APL'})`)).join('; ')}.`:''}<br><small>Penapisan awal (Gate 0) dari Peta Kawasan Hutan Kalbar 2026; keputusan izin tetap merujuk peta resmi KLHK/BPKH.</small></div>`:'';}
